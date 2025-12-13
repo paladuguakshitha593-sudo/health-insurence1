@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activity Tracking - Health Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  body {font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#f5f5f5; color:#333; margin:0; padding:0;}
+  header {display:flex; justify-content:space-between; align-items:center; padding:1rem 2rem; background:#FF9800; color:white;}
+  nav ul {list-style:none; display:flex; gap:1rem; margin:0; padding:0;}
+  nav ul li a {color:white; text-decoration:none; padding:0.5rem 1rem; border-radius:5px; transition:0.3s;}
+  nav ul li a.active, nav ul li a:hover {background:#FFB74D;}
+  .hero {background: linear-gradient(to right,#FF9800,#FFB74D); color:white; text-align:center; padding:3rem 1rem; border-radius:10px; margin:2rem;}
+  .content {max-width:1200px; margin:2rem auto; display:flex; flex-wrap:wrap; gap:2rem; justify-content:center;}
+  .card {background:white; flex:1 1 400px; padding:2rem; border-radius:15px; box-shadow:0 10px 20px rgba(0,0,0,0.1);}
+  .card h2 {color:#FF9800; margin-bottom:1rem;}
+  canvas {max-width:100%; height:auto;}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">HealthMonitor</div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li> 
+      <li><a href="about.html">About</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="activity.html" class="active">Activity</a></li>
+      <li><a href="nutrition.html" >Nutrition</a></li>
+      <li><a href="heart.html">Heart</a></li>
+      <li><a href="sleep.html">Sleep</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Track Your Activity</h1>
+    <p>Monitor your steps, workouts, and calories burned.</p>
+  </section>
+
+  <div class="content">
+    <div class="card">
+      <h2>Steps Walked (Last 7 Days)</h2>
+      <canvas id="stepsChart"></canvas>
+    </div>
+
+    <div class="card">
+      <h2>Workout Summary</h2>
+      <img src="https://cdn-icons-png.flaticon.com/512/482/482174.png" alt="Workout Image" style="width:100%; border-radius:10px;">
+      <p>Track running, cycling, and other workouts to meet your fitness goals.</p>
+    </div>
+  </div>
+</main>
+
+<footer style="background:#FF9800;color:white;text-align:center;padding:1rem;border-top-left-radius:10px;border-top-right-radius:10px;">
+  &copy; 2025 HealthMonitor. All Rights Reserved.
+</footer>
+
+<script>
+const ctx = document.getElementById('stepsChart').getContext('2d');
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        datasets: [{
+            label: 'Steps',
+            data: [5000,7000,6000,8000,9000,10000,7500],
+            borderColor:'#FF9800',
+            backgroundColor:'rgba(255,152,0,0.2)',
+            tension:0.3
+        }]
+    },
+    options:{responsive:true, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true}}}
+});
+</script>
+</body>
+</html>

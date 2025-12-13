@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - Health Monitoring</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    background: #E6F0FA; /* light blue background */
+    color: #1E3A8A; /* dark blue text */
+  }
+
+  header {
+    background: #4DA6FF;
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+
+  header .logo {
+    font-size: 1.6rem;
+    font-weight: bold;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: 0.3s;
+  }
+
+  nav ul li a:hover,
+  nav ul li a.active {
+    background: #1E90FF;
+  }
+
+  main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+
+  .hero {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero p {
+    font-size: 1.2rem;
+    color: #0D3B66;
+  }
+
+  .content-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+  }
+
+  .feature-card {
+    flex: 1 1 300px;
+    max-width: 350px;
+    background: linear-gradient(135deg,#4DA6FF,#80C1FF);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+
+  .feature-card h2 {
+    margin-bottom: 1rem;
+  }
+
+  canvas {
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 10px;
+  }
+
+  footer {
+    background: #4DA6FF;
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    margin-top: 2rem;
+  }
+
+  @media(max-width:768px){
+    .features{
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">HealthMonitor</div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="activity.html">Activity</a></li>
+      <li><a href="dashboard.html" class="active">Dashboard</a></li>
+      <li><a href="nutrition.html">Nutrition</a></li>
+      <li><a href="heart.html">Heart</a></li>
+      <li><a href="sleep.html">Sleep</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>Your Health Dashboard</h1>
+    <p>Visualize your daily health metrics</p>
+  </div>
+
+  <div class="content-section">
+    <div class="features">
+      <div class="feature-card">
+        <h2>Heart Rate</h2>
+        <canvas id="heartChart"></canvas>
+      </div>
+      <div class="feature-card">
+        <h2>Steps</h2>
+        <canvas id="stepsChart"></canvas>
+      </div>
+      <div class="feature-card">
+        <h2>Sleep</h2>
+        <canvas id="sleepChart"></canvas>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>&copy; 2025 HealthMonitor. All Rights Reserved.</p>
+</footer>
+
+<script>
+const heartCtx = document.getElementById('heartChart').getContext('2d');
+const heartChart = new Chart(heartCtx, {
+    type: 'line',
+    data: {
+        labels: ['6AM','9AM','12PM','3PM','6PM','9PM'],
+        datasets: [{
+            label: 'BPM',
+            data: [72, 78, 75, 80, 76, 74],
+            borderColor: 'white',
+            backgroundColor: 'rgba(255,255,255,0.2)',
+            fill: true,
+            tension: 0.4
+        }]
+    },
+    options: { responsive:true, plugins:{ legend:{ display:false } } }
+});
+
+const stepsCtx = document.getElementById('stepsChart').getContext('2d');
+const stepsChart = new Chart(stepsCtx, {
+    type: 'bar',
+    data: {
+        labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        datasets:[{
+            label:'Steps',
+            data:[5000,7000,6000,8000,7500,9000,10000],
+            backgroundColor:'rgba(255,255,255,0.8)',
+        }]
+    },
+    options:{ responsive:true, plugins:{ legend:{ display:false } }, scales:{ y:{ beginAtZero:true } } }
+});
+
+const sleepCtx = document.getElementById('sleepChart').getContext('2d');
+const sleepChart = new Chart(sleepCtx, {
+    type: 'doughnut',
+    data: {
+        labels:['Deep Sleep','Light Sleep','Awake'],
+        datasets:[{
+            label:'Sleep Hours',
+            data:[3,4,1],
+            backgroundColor:['rgba(255,255,255,0.8)','rgba(255,255,255,0.5)','rgba(255,255,255,0.3)'],
+            borderWidth:0
+        }]
+    },
+    options:{ responsive:true, plugins:{ legend:{ position:'bottom', labels:{ color:'white' } } } }
+});
+</script>
+
+</body>
+</html>

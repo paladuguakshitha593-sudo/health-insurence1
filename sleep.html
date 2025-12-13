@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sleep Monitoring - Health Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  body {font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#f5f5f5; margin:0; padding:0; color:#333;}
+  header {display:flex; justify-content:space-between; align-items:center; padding:1rem 2rem; background:#2196F3; color:white;}
+  nav ul {list-style:none; display:flex; gap:1rem; margin:0; padding:0;}
+  nav ul li a {color:white; text-decoration:none; padding:0.5rem 1rem; border-radius:5px; transition:0.3s;}
+  nav ul li a.active, nav ul li a:hover {background:#21CBF3;}
+  .hero {background: linear-gradient(to right,#2196F3,#21CBF3); color:white; text-align:center; padding:3rem 1rem; border-radius:10px; margin:2rem;}
+  .content {max-width:1200px; margin:2rem auto; display:flex; flex-wrap:wrap; gap:2rem; justify-content:center;}
+  .card {background:white; flex:1 1 400px; padding:2rem; border-radius:15px; box-shadow:0 10px 20px rgba(0,0,0,0.1);}
+  .card h2 {color:#2196F3; margin-bottom:1rem;}
+  canvas {max-width:100%; height:auto;}
+  @media(max-width:768px){.content{flex-direction:column; padding:0 1rem;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">HealthMonitor</div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="activity.html" >Activity</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="nutrition.html">Nutrition</a></li>
+      <li><a href="heart.html">heart</a></li>
+      <li><a href="sleep.html" class="active">Sleep</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Sleep Monitoring</h1>
+    <p>Analyze your sleep patterns to improve rest and recovery.</p>
+  </section>
+
+  <div class="content">
+    <div class="card">
+      <h2>Sleep Duration (Last 7 Days)</h2>
+      <canvas id="sleepChart"></canvas>
+    </div>
+
+    <div class="card">
+      <h2>Sleep Quality</h2>
+      <img src="https://cdn-icons-png.flaticon.com/512/414/414927.png" alt="Sleep Image" style="width:100%; border-radius:10px;">
+      <p>Track your deep, light, and REM sleep to optimize your rest.</p>
+    </div>
+  </div>
+</main>
+
+<footer style="background:#2196F3;color:white;text-align:center;padding:1rem;border-top-left-radius:10px;border-top-right-radius:10px;">
+  &copy; 2025 HealthMonitor. All Rights Reserved.
+</footer>
+
+<script>
+const ctx = document.getElementById('sleepChart').getContext('2d');
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        datasets: [{
+            label: 'Hours of Sleep',
+            data: [7,6.5,8,6,7.5,9,8],
+            backgroundColor:'#4CAF50'
+        }]
+    },
+    options: {responsive:true, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true}}}
+});
+</script>
+</body>
+</html>
